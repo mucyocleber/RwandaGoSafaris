@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Exclude api folder completely
+RewriteCond %{REQUEST_URI} ^/tourism/tms/api/ [NC]
+RewriteRule .* - [L]
+
+# Completely skip fb-handler.php
+RewriteCond %{REQUEST_URI} fb-handler
+RewriteRule .* - [L]
+
+# Remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Redirect .php to clean URL (but not fb-handler)
+RewriteCond %{THE_REQUEST} /([^.]+)\.php [NC]
+RewriteCond %{REQUEST_URI} !fb-handler
+RewriteRule ^ /%1? [NC,L,R=301]
+
+DirectoryIndex index.php
